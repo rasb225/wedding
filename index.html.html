@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 결혼합니다 💍</title>
+    
+    <!-- 카카오톡/문자 공유 시 보이는 정보 (오픈그래프) -->
+    <meta property="og:title" content="우리 결혼합니다 💍">
+    <meta property="og:description" content="2026년 12월 12일 금/토요일 / 행복한 시작을 함께 축하해 주세요.">
+    <meta property="og:image" content="사진1.jpg"> 
+    
+    <!-- 구글 폰트 (나눔명조, 노토산스) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #fdfbf9; /* 부드럽고 따뜻한 내추럴 화이트 */
+            --text-color: #333333;
+            --point-color: #bfa89b; /* 차분하고 고급스러운 베이지 브라운 */
+            --border-color: #ebe6dd;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 모바일 화면 크기 고정 (최대 450px) */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        section {
+            padding: 60px 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Nanum Myeongjo', serif;
+        }
+
+        /* 메인 커버 (사진1.png) */
+        .main-cover {
+            padding: 0;
+        }
+        .main-img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: cover;
+            display: block;
+        }
+        .main-info {
+            padding: 40px 20px;
+        }
+        .main-title {
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        .main-date {
+            font-size: 0.9rem;
+            color: #777;
+            letter-spacing: 1px;
+            margin: 5px 0;
+        }
+
+        /* 디데이 스타일 */
+        .dday-box {
+            background-color: #f5ede3;
+            color: #7a6b58;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* 초대글 */
+        .greeting-text {
+            font-size: 0.95rem;
+            line-height: 2.1;
+            color: #555;
+            margin-bottom: 35px;
+        }
+        .relations {
+            font-size: 1rem;
+            line-height: 2.2;
+        }
+        .relations span {
+            color: #999;
+            font-size: 0.85rem;
+            margin: 0 6px;
+        }
+
+        /* 버튼 스타일 */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            background-color: white;
+            border: 1px solid #e2dbd0;
+            border-radius: 6px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+            flex: 1;
+            transition: background 0.2s;
+        }
+        .btn:active {
+            background-color: #f7f5f0;
+        }
+
+        /* 갤러리 영역 (사진2.png, 사진3.png) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* 오시는 길 타이틀 고정 */
+        .info-title {
+            font-size: 1.3rem;
+            color: #444;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .info-title::after {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background-color: var(--point-color);
+            margin: 10px auto 0 auto;
+        }
+        .info-detail {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        /* 약도 이미지 (사진4.jpg) */
+        .map-img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #eee;
+        }
+
+        /* 교통 정보 안내 정보 */
+        .traffic-info {
+            text-align: left;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+        .traffic-title {
+            font-weight: 500;
+            color: #7a6b58;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 계좌 안내 박스 */
+        .account-box {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .account-row:not(:last-child) {
+            border-bottom: 1px dashed #eee;
+        }
+        .copy-btn {
+            background-color: #f4ece1;
+            border: none;
+            color: #7a6b58;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 40px 20px;
+            font-size: 0.8rem;
+            color: #aaa;
+            background-color: #ebe5db;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- [사진1.jpg] 메인 커버 -->
+        <section class="main-cover">
+            <img src="사진1.jpg" alt="결婚 메인 사진" class="main-img">
+            <div class="main-info">
+                <h1 class="main-title">김바른 <span style="font-size: 1.1rem; color: #c4b4a3;">and</span> 이고운</h1>
+                <p class="main-date">2026. 12. 12. SAT PM 1:00</p>
+                <p class="main-date" style="color: #999; font-size: 0.85rem;">대구 MH컨벤션 7층 컨벤션홀</p>
+                
+                <!-- 실시간 디데이 표시 영역 -->
+                <div id="dday" class="dday-box">D-Day 계산 중...</div>
+            </div>
+        </section>
+
+        <!-- 초대문 -->
+        <section>
+            <h2 class="info-title">소중한 분들을 초대합니다</h2>
+            <p class="greeting-text">
+                서로가 마주 보며 다져온 사랑을<br>
+                이제 함께 한 곳을 바라보며<br>
+                걸어가려 합니다.<br><br>
+                저희 두 사람이 약속하는 뜻깊은 자리에<br>
+                오셔서 축복해 주시면<br>
+                더없는 기쁨으로 간직하겠습니다.
+            </p>
+            
+            <div class="relations">
+                <p><b>김철수 · 박영희</b> <span class="serif">의 장남</span> <b>바른</b></p>
+                <p><b>이영남 · 최숙자</b> <span class="serif">의 장녀</span> <b>고운</b></p>
+            </div>
+            
+            <div class="btn-group">
+                <a href="tel:010-1234-5678" class="btn">신랑에게 전화</a>
+                <a href="tel:010-9876-5432" class="btn">신부에게 전화</a>
+            </div>
+        </section>
+
+        <!-- [사진2.jpg, 사진3.jpg] 미니 갤러리 -->
+        <section>
+            <h2 class="info-title">우리의 예쁜 날</h2>
+            <div class="gallery-grid">
+                <img src="사진2.jpg" alt="갤러리 사진 1" class="gallery-img">
+                <img src="사진3.jpg" alt="갤러리 사진 2" class="gallery-img">
+            </div>
+        </section>
+
+        <!-- [사진4.jpg] 오시는 길 (약도 및 교통편) -->
+        <section>
+            <h2 class="info-title">오시는 길</h2>
+            <div class="info-detail">
+                <p style="margin: 5px 0;"><b>일시:</b> 2026년 12월 12일 토요일 오후 1시</p>
+                <p style="margin: 5px 0;"><b>장소:</b> 대구 MH컨벤션 7층 컨벤션홀</p>
+                <p style="color: #888; font-size: 0.85rem; margin: 2px 0 0 0;">(대구광역시 동구 동대구로 418)</p>
+            </div>
+
+            <!-- 약도 이미지 연결 -->
+            <img src="사진4.jpg" alt="오시는 길 약도" class="map-img">
+
+            <div class="btn-group">
+                <!-- 실제 길찾기 목적지 좌표 기반 지도 링크 제공 -->
+                <a href="https://map.kakao.com/link/search/대구MH컨벤션" target="_blank" class="btn">카카오맵 내비</a>
+                <a href="https://map.naver.com/v5/search/대구MH컨벤션" target="_blank" class="btn">네이버지도 내비</a>
+            </div>
+
+            <!-- 대중교통 및 셔틀버스 정보 상세 안내 -->
+            <div class="traffic-info">
+                <div style="margin-bottom: 15px;">
+                    <div class="traffic-title">🚇 지하철 이용 시</div>
+                    <div style="color: #555;">
+                        - 1호선 <b>동대구역 2번 출구</b>에서 도보 10분 또는 택시 5분<br>
+                        - 2호선 <b>범어역 11번 출구</b>에서 도보 12분
+                    </div>
+                </div>
+                <div>
+                    <div class="traffic-title">🚌 셔틀버스 운행 안내</div>
+                    <div style="color: #555;">
+                        하객분들의 편의를 위해 지하철역에서 예식장까지 셔틀버스를 운행합니다.<br>
+                        - <b>운행 시간:</b> 예식 당일 오전 11:30 ~ 오후 2:30 (15분 간격 순환 운행)<br>
+                        - <b>탑승 장소:</b> 1호선 <b>동대구역 2번 출구</b> 앞 셔틀버스 승강장
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 마음 전하실 곳 -->
+        <section style="border-bottom: none;">
+            <h2 class="info-title">마음 전하실 곳</h2>
+            <p class="greeting-text" style="margin-bottom: 10px; font-size: 0.9rem;">
+                참석이 어려우신 분들을 위해<br>축하의 마음을 전할 수 있는 곳을 안내해 드립니다.
+            </p>
+            
+            <div class="account-box">
+                <div class="account-row">
+                    <div>
+                        <span style="color:#888; font-size:0.8rem;">신랑측</span><br>
+                        <b>신한은행 <span id="acc1">110-123-456789</span></b> (김바른)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('acc1')">복사</button>
+                </div>
+                <div class="account-row">
+                    <div>
+                        <span style="color:#888; font-size:0.8rem;">신부측</span><br>
+                        <b>국민은행 <span id="acc2">123456-02-123456</span></b> (이고운)
+                    </div>
+                    <button class="copy-btn" onclick="copyAccount('acc2')">복사</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 푸터 -->
+        <footer>
+            <p>© 2026 Bareun & Goun. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- 스크립트 기능 처리 (디데이 및 복사) -->
+    <script>
+        // 1. 실시간 디데이 계산 함수
+        function calculateDDay() {
+            const targetDate = new Date("2026-12-12T00:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const ddayDisplay = document.getElementById("dday");
+
+            if (distance < 0) {
+                // 당일이거나 이미 지난 경우 처리
+                const dayDiff = Math.floor(distance / (1000 * 60 * 60 * 24));
+                if(dayDiff === 0) {
+                    ddayDisplay.innerText = "오늘 결혼식 당일입니다! 🎉";
+                } else {
+                    ddayDisplay.innerText = "행복하게 잘 살고 있습니다! 💕";
+                }
+                return;
+            }
+
+            // 남은 일수 계산
+            const days = Math.ceil(distance / (1000 * 60 * 60 * 24));
+            ddayDisplay.innerText = "결혼식이 " + days + "일 남았습니다 (D-" + days + ")";
+        }
+
+        // 페이지 로드 시 디데이 실행
+        calculateDDay();
+
+        // 2. 계좌 복사 기능 함수
+        function copyAccount(id) {
+            const accountText = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(accountText).then(() => {
+                alert('계좌번호가 복사되었습니다.');
+            }).catch(err => {
+                alert('복사 실패했습니다. 직접 복사해 주세요.');
+            });
+        }
+    </script>
+
+</body>
+</html>
